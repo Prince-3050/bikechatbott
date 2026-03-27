@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotoMind — Your Bike Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+ 
+<header>
+  <div class="logo">
+    <div class="logo-icon">🏍️</div>
+    <div>
+      <div class="logo-text">MotoMind</div>
+      <div class="logo-sub">Bike Intelligence</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="status-pill">
+      <div class="status-dot"></div>
+      LIVE · AI POWERED
+    </div>
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode">🌓</button>
+    <button class="clear-btn" onclick="clearChat()">⌫ Clear</button>
+  </div>
+</header>
+<div class="accent-line"></div>
+<div class="live-ticker" id="live-ticker">
+  <div class="ticker-label">LIVE INTELLIGENCE:</div>
+  <div class="ticker-content" id="ticker-content">Initializing motorcycle data streams...</div>
+</div>
+ 
+<div class="main">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Quick Ask</div>
+      <div class="quick-chip" onclick="sendQuick('What are the best sports bikes of 2025?')">
+        <span class="chip-icon">🏆</span> Best Sports Bikes 2025
+      </div>
+      <div class="quick-chip" onclick="sendQuick('Compare Royal Enfield Himalayan vs KTM 390 Adventure')">
+        <span class="chip-icon">⚡</span> RE Himalayan vs KTM 390
+      </div>
+      <div class="quick-chip" onclick="sendQuick('What are the latest electric motorcycles available in India?')">
+        <span class="chip-icon">🔋</span> Electric Motorcycles India
+      </div>
+      <div class="quick-chip" onclick="sendQuick('Tips for motorcycle maintenance and servicing')">
+        <span class="chip-icon">🔧</span> Maintenance Tips
+      </div>
+      <div class="quick-chip" onclick="sendQuick('Best bike riding gear and safety equipment for 2025')">
+        <span class="chip-icon">🛡️</span> Riding Gear 2025
+      </div>
+      <div class="quick-chip" onclick="sendQuick('What is the fuel efficiency of Royal Enfield Classic 350?')">
+        <span class="chip-icon">⛽</span> Fuel Efficiency Guide
+      </div>
+      <div class="quick-chip" onclick="sendQuick('Latest news in the motorcycle world')">
+        <span class="chip-icon">📰</span> Moto News
+      </div>
+    </div>
+ 
+    <div class="sidebar-section">
+      <div class="sidebar-label">Categories</div>
+      <div class="quick-chip" onclick="sendQuick('Tell me about superbikes under 10 lakhs in India')">
+        <span class="chip-icon">🔥</span> Superbikes
+      </div>
+      <div class="quick-chip" onclick="sendQuick('Best adventure touring motorcycles for long rides')">
+        <span class="chip-icon">🗺️</span> Adventure Touring
+      </div>
+      <div class="quick-chip" onclick="sendQuick('Commuter bikes with best mileage in India 2025')">
+        <span class="chip-icon">🛵</span> Commuter Bikes
+      </div>
+      <div class="quick-chip" onclick="sendQuick('Latest MotoGP 2025 results and standings')">
+        <span class="chip-icon">🏁</span> MotoGP Racing
+      </div>
+    </div>
+ 
+    <div class="sidebar-section">
+      <div class="sidebar-label">Live Stats</div>
+      <div class="stat-card">
+        <div class="stat-label">AI Model</div>
+        <div class="stat-value" style="font-size:18px; font-family:'Rajdhani',sans-serif; font-weight:700;">MotoMind AI</div>
+        <div class="stat-sub">Local Knowledge Base enabled</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Knowledge</div>
+        <div class="stat-value">LIVE</div>
+        <div class="stat-sub">Up-to-date bike data</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Your Region</div>
+        <div class="stat-value" style="font-size:16px; font-family:'Rajdhani',sans-serif; font-weight:700;">Chennai, IN</div>
+        <div class="stat-sub">Localized bike info</div>
+      </div>
+    </div>
+  </aside>
+ 
+  <!-- Chat -->
+  <div class="chat-area">
+    <div class="messages" id="messages">
+      <div class="welcome" id="welcome">
+        <div class="welcome-logo">🏍️</div>
+        <h1>MotoMind AI</h1>
+        <p>Your intelligent motorcycle companion. Ask me anything about bikes — specs, prices, reviews, maintenance, gear, or the latest moto news.</p>
+        <div class="welcome-chips">
+          <div class="welcome-chip" onclick="sendQuick('What are the top 5 bikes under 2 lakhs in India?')">Top Bikes Under ₹2L</div>
+          <div class="welcome-chip" onclick="sendQuick('How do I choose my first motorcycle?')">First Bike Guide</div>
+          <div class="welcome-chip" onclick="sendQuick('What is the latest news in MotoGP 2025?')">MotoGP Latest</div>
+          <div class="welcome-chip" onclick="sendQuick('Best motorcycle for long rides in India')">Long Ride Bikes</div>
+          <div class="welcome-chip" onclick="sendQuick('KTM Duke 390 vs Bajaj Dominar 400 comparison')">KTM vs Bajaj</div>
+          <div class="welcome-chip" onclick="sendQuick('How to reduce bike vibration at high speed?')">Bike Vibration Fix</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          id="chat-input"
+          rows="1"
+          placeholder="Ask about any bike — specs, prices, reviews, maintenance..."
+          onkeydown="handleKey(event)"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="send-btn" onclick="sendMessage()" title="Send">
+          ➤
+        </button>
+      </div>
+      <div class="input-hint">Press Enter to send · Shift+Enter for new line · Powered by Local MotoMind Knowledge Base</div>
+    </div>
+  </div>
+</div>
+ 
+<script src="knowledge.js"></script>
+<script src="agent.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
